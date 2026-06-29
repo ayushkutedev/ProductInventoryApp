@@ -3,13 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 
 // This class is responsible for managing the collection of Products.
-// It handles CRUD (Create, Read, Update, Delete) and LINQ queries.
-public class ProductRepository
+// It now IMPLEMENTS IProductRepository - meaning it must provide
+// every method declared in that interface.
+public class ProductRepository : IProductRepository
 {
     // Private field - only this class can directly touch the list (encapsulation)
     private List<Product> products = new List<Product>();
-
-   
 
     // CREATE - Add a new product to the collection
     public void AddProduct(Product product)
@@ -27,7 +26,6 @@ public class ProductRepository
     // READ - Get a single product by Id
     public Product GetProductById(int id)
     {
-        // FirstOrDefault returns the product if found, or null if not found
         return products.FirstOrDefault(p => p.Id == id);
     }
 
@@ -63,8 +61,6 @@ public class ProductRepository
             Console.WriteLine("Product not found.");
         }
     }
-
-  
 
     // 1. Find products by category
     public List<Product> GetProductsByCategory(string category)
